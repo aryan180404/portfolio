@@ -114,6 +114,7 @@ function useMotion() {
       ;['.plain-list', '.award-list', '.contact-list'].forEach((sel) => {
         gsap.from(`${sel} > li`, { y: 24, opacity: 0, duration: 0.9, ease, stagger: 0.07, scrollTrigger: { trigger: sel, start: 'top 88%', once: true } })
       })
+      gsap.from('.honours .display-sm', { y: 40, opacity: 0, duration: 1.1, ease, stagger: 0.1, scrollTrigger: { trigger: '.honours', start: 'top 85%', once: true } })
       gsap.from('.extras .display-sm', { y: 40, opacity: 0, duration: 1.1, ease, stagger: 0.1, scrollTrigger: { trigger: '.extras', start: 'top 85%', once: true } })
       gsap.from('.contact-form > *', { y: 24, opacity: 0, duration: 0.9, ease, stagger: 0.07, scrollTrigger: { trigger: '.contact-form', start: 'top 90%', once: true } })
 
@@ -306,6 +307,7 @@ function Work() {
       <div className="chips" role="group" aria-label="Filter projects">
         {FILTERS.map((f) => {
           const n = f === 'All work' ? projects.length : projects.filter((p) => p.kind === f).length
+          if (!n) return null
           return (
             <button key={f} className={`chip ${filter === f ? 'on' : ''}`} aria-pressed={filter === f} onClick={() => setFilter(f)}>
               {f} <small>{String(n).padStart(2, '0')}</small>
@@ -336,11 +338,12 @@ function Work() {
           </article>
         ))}
       </div>
+      <Honours />
       <div className="smaller">
         <h3>Also on the workbench</h3>
         <ul>
           {smallerWork.map((s) => (
-            <li key={s.name}><L href={s.href}><strong>{s.name}</strong><span>{s.what}</span><Arrow /></L></li>
+            <li key={s.name}><L href={s.href}><strong>{s.name}{s.tag && <small>{s.tag}</small>}</strong><span>{s.what}</span><Arrow /></L></li>
           ))}
         </ul>
       </div>
@@ -408,17 +411,9 @@ function Experience() {
   )
 }
 
-function Extras() {
+function Honours() {
   return (
-    <section className="extras wrap">
-      <div className="extras-col">
-        <h2 className="display-sm">Off the timetable</h2>
-        <ul className="plain-list">
-          {leadership.map((l) => (
-            <li key={l.title}><h3>{l.title}</h3><p className="muted">{l.when}</p><p>{l.what}</p></li>
-          ))}
-        </ul>
-      </div>
+    <div className="honours">
       <div className="extras-col">
         <h2 className="display-sm">Trophy shelf</h2>
         <ul className="award-list">
@@ -426,7 +421,9 @@ function Extras() {
             <li key={a.what}><strong>{a.what}</strong><span>{a.where}</span><time>{a.when}</time></li>
           ))}
         </ul>
-        <h2 className="display-sm cert-head">Certificates</h2>
+      </div>
+      <div className="extras-col">
+        <h2 className="display-sm">Certificates</h2>
         <div className="certs">
           {certificates.map((c) => {
             const inner = (
@@ -443,6 +440,21 @@ function Extras() {
               : <div key={c.name} className="cert">{inner}</div>
           })}
         </div>
+      </div>
+    </div>
+  )
+}
+
+function Extras() {
+  return (
+    <section className="extras extras-single wrap">
+      <div className="extras-col">
+        <h2 className="display-sm">Off the timetable</h2>
+        <ul className="plain-list">
+          {leadership.map((l) => (
+            <li key={l.title}><h3>{l.title}</h3><p className="muted">{l.when}</p><p>{l.what}</p></li>
+          ))}
+        </ul>
       </div>
     </section>
   )
