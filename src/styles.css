@@ -232,6 +232,10 @@ html { scrollbar-color: var(--ink) var(--paper-2); }
 .smaller li a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto; gap: 24px; align-items: center; padding-block: 22px; border-top: 1px solid var(--line-soft); transition: padding 0.5s var(--ease), color 0.3s; }
 .smaller li a strong { font-weight: 500; font-size: 22px; letter-spacing: -0.01em; }
 .smaller li a span { color: var(--ink-2); }
+.smaller li a strong small { display: block; margin-top: 6px; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); }
+.honours { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 110px); margin-top: clamp(80px, 10vw, 140px); }
+.honours .award-list { margin-top: 34px; }
+.extras.extras-single { grid-template-columns: 1fr; }
 .smaller li a:hover { padding-left: 16px; color: var(--blue); }
 .smaller li a:hover .ico { transform: translate(3px, -3px); }
 
@@ -367,7 +371,7 @@ html { scrollbar-color: var(--ink) var(--paper-2); }
   .smaller li a { grid-template-columns: 1fr auto; }
   .smaller li a span { grid-column: 1; }
   .smaller li a .ico { grid-row: 1 / span 2; grid-column: 2; }
-  .about-inner, .extras, .contact-grid { grid-template-columns: 1fr; }
+  .about-inner, .extras, .honours, .contact-grid { grid-template-columns: 1fr; }
   .about-row { flex-direction: column; }
   .xp-row { grid-template-columns: 1fr; gap: 12px; }
   .xp-what, .xp-when { grid-column: auto; grid-row: auto; text-align: left; }
