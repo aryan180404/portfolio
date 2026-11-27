@@ -56,12 +56,55 @@ export const projects = [
       { label: 'Code map', href: './maps/voc-copilot.html' },
     ],
   },
+  {
+    id: 'movie',
+    name: 'Movie Recommender',
+    kind: 'Machine learning',
+    year: 'Side project',
+    shot: './shots/movie.jpg',
+    oneLiner: 'Name a film you love and get five more that share its genres, cast, crew and DNA.',
+    detail:
+      'Content-based recommendations over the TMDB 5000 dataset. Bag-of-Words vectorisation turns metadata into a feature matrix; nearest neighbours with cosine similarity pick the five closest films. Runs fully static on GitHub Pages.',
+    tags: ['Machine learning', 'NLP', 'Data science'],
+    links: [
+      { label: 'Live demo', href: 'https://aryan180404.github.io/Movie-recommender' },
+      { label: 'GitHub', href: 'https://github.com/aryan180404/Movie-recommender' },
+      { label: 'Code map', href: './maps/movie-recommender.html' },
+    ],
+  },
+  {
+    id: 'medsetu',
+    name: 'Medsetu',
+    kind: 'Hardware',
+    year: '2025 — 26',
+    shot: './shots/medsetu.jpg',
+    oneLiner: 'An Arduino ECG that streams a clean heartbeat to the browser in real time.',
+    detail:
+      'An ECG prototype with careful grounding for high-fidelity ADC readings, EMF/EMI mitigation, a Python script streaming live data over the web, and a dashboard that draws the trace live with AI-written readings. Tested with 8–10 users.',
+    tags: ['Arduino', 'Electronics', 'Data streaming', 'Web'],
+    links: [
+      { label: 'Project site', href: 'https://medsetuecg.vercel.app' },
+      { label: 'Live dashboard', href: 'https://medsetuecg.vercel.app/dashboard.html' },
+      { label: 'GitHub', href: 'https://github.com/aryan180404/MEDSETU' },
+      { label: 'Code map', href: './maps/medsetu.html' },
+    ],
+  },
+  {
+    id: 'boiler',
+    name: 'Boiler Outlet Forecaster',
+    kind: 'Machine learning',
+    year: 'B.Tech project',
+    shot: './shots/boiler.jpg',
+    oneLiner: 'Where Kelvin Forward started: a plant diagram that predicts its own steam.',
+    detail:
+      'The B.Tech project behind the startup. Forecasts boiler outlet steam temperature 1, 5 and 10 minutes ahead from 35 sensor readings of a coal-fired boiler, comparing a persistence baseline against linear and tree-based machine learning models.',
+    tags: ['Machine learning', 'Forecasting', 'Data science'],
+    links: [{ label: 'GitHub', href: 'https://github.com/aryan180404/Boiler_ese' }],
+  },
 ]
 
 export const smallerWork = [
-  { name: 'Boiler Outlet Forecaster', tag: 'Machine learning', what: 'The B.Tech project behind Kelvin Forward: forecasts boiler outlet steam temperature 1, 5 and 10 minutes ahead from 35 sensor readings.', href: 'https://github.com/aryan180404/Boiler_ese' },
-  { name: 'Movie Recommender', tag: 'Machine learning', what: 'Name a film and get five more that share its genres, cast and crew: content-based recommendations over the TMDB 5000 dataset.', href: 'https://github.com/aryan180404/Movie-recommender' },
-  { name: 'Medsetu', tag: 'Hardware', what: 'An Arduino ECG that streams a clean heartbeat to a live browser dashboard with AI-written readings.', href: 'https://github.com/aryan180404/MEDSETU' },
+  { name: 'Compact toolbar for Chrome', tag: 'Product concept', what: 'An interactive prototype that merges Chrome’s two toolbar rows into one, giving the page back the screen height a laptop is short of.', href: 'https://github.com/aryan180404/chrome-compact-toolbar' },
   { name: 'Intent Recognition Assistant', tag: 'Data science', what: 'Sorts a message into one of 150 intents on CLINC150, or spots that it is out of scope. 10 models compared; logistic regression leads at 87.4% accuracy.', href: 'https://github.com/aryan180404/intent' },
   { name: 'Layoffs data cleaning', tag: 'SQL', what: 'SQL pipeline: de-duplication and standardisation of a global layoffs dataset.', href: 'https://github.com/aryan180404/Data_Cleaning' },
   { name: 'Sales dashboard', tag: 'Tableau', what: 'Tableau dashboard over orders, customers, products and locations.', href: 'https://github.com/aryan180404/Dashboard' },
