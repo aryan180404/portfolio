@@ -292,7 +292,7 @@ function Hero() {
   )
 }
 
-const FILTERS = ['All work', 'Founder', 'Product', 'Machine learning', 'Hardware']
+const FILTERS = ['All work', 'Founder', 'Product', 'Data science', 'Machine learning', 'Hardware']
 
 function Work() {
   const [filter, setFilter] = useState('All work')
