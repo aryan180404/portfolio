@@ -24,6 +24,22 @@ export const me = {
 
 export const projects = [
   {
+    id: 'janseva',
+    name: 'JanSeva AI',
+    kind: 'Product',
+    year: 'Nov 2026',
+    shot: './shots/janseva.jpg',
+    oneLiner: 'Fills in a government form while you talk, in English, Hindi or Marathi.',
+    detail:
+      'An AI-powered voice calling agent that guides people through filling in government forms. It collects and stores their details in Supabase, reads uploaded PDFs with OCR, handles corrections, and confirms by text, to cut down on agents and repeat visits to government offices.',
+    tags: ['Voice AI', 'LLMs', 'Product', 'Web'],
+    links: [
+      { label: 'Pitch deck', href: './decks/janseva-deck.html' },
+      { label: 'GitHub', href: 'https://github.com/aryan180404/Janseva_doc' },
+      { label: 'Code map', href: './maps/janseva.html' },
+    ],
+  },
+  {
     id: 'kelvin',
     name: 'Kelvin Forward',
     logo: './logos/kelvin-forward-mark.svg',
