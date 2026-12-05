@@ -120,7 +120,7 @@ export const projects = [
     shot: './shots/intent.jpg',
     oneLiner: 'Understands 150 kinds of request, and knows when to say “that’s not something I can do”.',
     detail:
-      'A virtual assistant’s understanding layer, trained on CLINC150. 12 models compared, from naive Bayes and logistic regression to networks trained from scratch and fine-tuned DistilBERT. With 100 examples per intent, logistic regression beats every network trained from scratch. A tuned confidence threshold turns away out-of-scope messages, and a chat front end answers the rest. Runs entirely in the browser.',
+      'A virtual assistant’s understanding layer, trained on CLINC150. 11 models compared, from naive Bayes and logistic regression to networks trained from scratch and fine-tuned DistilBERT. With 100 examples per intent, logistic regression beats every network trained from scratch. A tuned confidence threshold turns away out-of-scope messages, and a chat front end answers the rest. Runs entirely in the browser.',
     tags: ['Data science', 'Machine learning', 'NLP', 'Python'],
     links: [
       { label: 'Live demo', href: 'https://aryan180404.github.io/intent/' },
