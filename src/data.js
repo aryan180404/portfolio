@@ -46,10 +46,23 @@ export const projects = [
       'An AI-powered voice calling agent that guides people through filling in government forms. It collects and stores their details in Supabase, reads uploaded PDFs with OCR, handles corrections, and confirms by text, to cut down on agents and repeat visits to government offices.',
     tags: ['Voice AI', 'LLMs', 'Product', 'Web'],
     links: [
+      { label: 'Live app', href: 'https://aryanjanseva123.vercel.app' },
       { label: 'Pitch deck', href: './decks/janseva-deck.html' },
       { label: 'GitHub', href: 'https://github.com/aryan180404/Janseva_doc' },
       { label: 'Code map', href: './maps/janseva.html' },
     ],
+  },
+  {
+    id: 'shipassist',
+    name: 'Ship-Assist',
+    kind: 'Product',
+    year: 'Dec 2026',
+    shot: './shots/shipassist.jpg',
+    oneLiner: 'AI support chat for a shipping marketplace that only calls a big model when it has to.',
+    detail:
+      'A policy-grounded shipping support agent built on 85,907 care cases, routing queries across 3 LLMs at a 0.8 confidence gate: a small model identifies the query, a frontier model handles escalation and summary, and another consolidates the chat. RAG pulls in company policies. Cut tokens 88% per routine query (1.8k vs. 15.6k).',
+    tags: ['LLMs', 'RAG', 'Product', 'Web'],
+    links: [{ label: 'Live app', href: 'https://shipassist-omega.vercel.app' }],
   },
   {
     id: 'kelvin',
@@ -94,7 +107,10 @@ export const projects = [
     detail:
       'An interactive product concept. On a 1366 × 768 laptop, Chrome’s tab row and toolbar take 80 pixels, 11% of the browser window. A Compact toolbar switch under Settings, Appearance (off by default) offers a single-row layout, modelled on Vivaldi, that returns 38 pixels, or an auto-hide toolbar that returns 42. Nothing is removed; the address bar slides back with Control + L.',
     tags: ['Product', 'User research', 'Prototype', 'Web'],
-    links: [{ label: 'GitHub', href: 'https://github.com/aryan180404/chrome-compact-toolbar' }],
+    links: [
+      { label: 'Live demo', href: 'https://chrome-compact-toolbar.vercel.app' },
+      { label: 'GitHub', href: 'https://github.com/aryan180404/chrome-compact-toolbar' },
+    ],
   },
   {
     id: 'intent',
