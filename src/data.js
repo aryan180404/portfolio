@@ -24,6 +24,18 @@ export const me = {
 
 export const projects = [
   {
+    id: 'nps',
+    name: 'NPS & CX Analysis',
+    kind: 'Data science',
+    year: 'Dec 2026',
+    shot: './shots/nps.jpg',
+    oneLiner: 'Asks which of India’s 10-minute delivery apps makes customers happiest, and where each one falls short.',
+    detail:
+      'Structured customer feedback across 4 quick-commerce platforms into a relational database, Excel workbook, Tableau dashboard and benchmarking report. Analysed NPS and key CX drivers to identify customer pain points and competitive gaps across delivery, pricing, product availability and app experience.',
+    tags: ['Data analysis', 'SQL', 'Python', 'Excel', 'Tableau'],
+    links: [{ label: 'Live site', href: 'https://nps-aryan.vercel.app' }],
+  },
+  {
     id: 'janseva',
     name: 'JanSeva AI',
     kind: 'Product',
