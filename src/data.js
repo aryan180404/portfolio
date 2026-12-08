@@ -187,6 +187,7 @@ export const awards = [
 
 // Add a verifyUrl to make a certificate clickable.
 export const certificates = [
+  // TODO: add IBM Product Management verify link (Coursera credential URL) as verifyUrl below. Not known; do not guess.
   { name: 'Product Management', issuer: 'IBM · Coursera', when: 'June 2026', logo: './logos/ibm.png', verifyUrl: '' },
   { name: 'Google Data Analytics', issuer: 'Google · Coursera', when: 'June 2026', logo: './logos/google.png', verifyUrl: '' },
 ]
