@@ -76,7 +76,7 @@ export const projects = [
     shot: './shots/kelvin.jpg',
     oneLiner: 'Tells a boiler operator the steam temperature one to ten minutes before it moves.',
     detail:
-      'My startup, grown out of my B.Tech project. Machine learning on the sensors a plant already has, built for the small and mid-sized manufacturers who can’t afford big process-control suites. 13 scikit-learn, XGBoost and LightGBM models benchmarked against a no-change baseline on 17,000+ unseen readings, cutting 1, 5 and 10-minute error by 84%, 66% and 37% against no-change. Presented to a panel of six professors. MVP ready; working with professors and the COEP E-Cell to connect with industry partners.',
+      'My startup, grown out of my B.Tech project. Machine learning on the sensors a plant already has, built for the small and mid-sized manufacturers who can’t afford big process-control suites. 14 scikit-learn, XGBoost and LightGBM models (counting the no-change baseline) benchmarked on 17,000+ unseen readings, cutting 1, 5 and 10-minute error by 84%, 66% and 37% against no-change. Presented to a panel of six professors. MVP ready; working with professors and the COEP E-Cell to connect with industry partners.',
     data: 'Hu et al., Scientific Data 12, 742 (2025), a public boiler sensor dataset.',
     tags: ['Machine learning', 'Data science', 'Forecasting', 'Web'],
     links: [
