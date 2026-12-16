@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice of Customer Copilot: Product Requirements (MoSCoW) · Aryan Agarwal</title>
+<meta name="description" content="Product requirements document for the Voice of Customer Copilot, with MoSCoW-prioritised requirements.">
+<style>
+:root{--paper:#f7f4ee;--ink:#151515;--ink-2:#4a4740;--blue:#2a26ee;--line-soft:#d8d2c6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+.bar{position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--line-soft);z-index:2}
+.bar div{max-width:980px;margin:0 auto;padding:12px 24px;display:flex;justify-content:space-between;gap:16px;font-size:14px}
+.bar a{color:var(--blue)}
+main{max-width:980px;margin:0 auto;padding:32px 24px 80px}
+.note{border:1px solid var(--ink);padding:10px 14px;font-size:14px;margin:0 0 28px}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.1;margin:0 0 12px;letter-spacing:-.01em}
+h2{font-size:24px;margin:48px 0 12px;padding-top:16px;border-top:1px solid var(--ink)}
+h3{font-size:18px;margin:28px 0 8px}
+blockquote{margin:16px 0;padding:4px 16px;border-left:3px solid var(--blue);color:var(--ink-2)}
+.tbl{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line-soft)}
+th{border-bottom:1.5px solid var(--ink);font-weight:600}
+pre{overflow-x:auto;background:#fff;border:1px solid var(--line-soft);padding:14px;font-size:12.5px;line-height:1.35}
+code{font-size:.92em}
+.pri{display:inline-block;padding:1px 8px;font-size:13px;font-weight:600;white-space:nowrap;border:1px solid}
+.must{background:var(--blue);color:#fff;border-color:var(--blue)}
+.should{color:var(--blue);border-color:var(--blue)}
+.could{color:var(--ink-2);border-color:var(--line-soft)}
+.later{color:var(--ink-2);border-color:var(--line-soft);border-style:dashed}
+a{color:var(--blue)}
+</style>
+</head>
+<body>
+<div class="bar"><div><a href="../">&larr; Aryan Agarwal, portfolio</a><span><a href="#6-requirements-and-priority">MoSCoW priorities</a> &middot; <a href="https://aryansvoc.streamlit.app">Live app</a></span></div></div>
+<main>
+<p class="note">Prototype / MVP built to demonstrate capability. Not a production system. All evaluation data is synthetic.</p>
+<h1>Voice of Customer Copilot: Product Requirements Document</h1>
+<p><strong>Owner:</strong> Aryan Agarwal · <strong>Status:</strong> Version 1 built and evaluated with Gemini; prototype / MVP, not a production system · <strong>Last updated:</strong> 16 December 2026</p>
+<blockquote>
+<p><strong>Positioning.</strong> A continuous product-intelligence tool that turns scattered customer feedback into evidence-backed product opportunities, prioritisation decisions and measurable outcomes.
+It supports product decisions. It does not replace the product manager: the model investigates and recommends, and the product manager decides.</p>
+</blockquote>
+<hr />
+<h2 id="1-problem">1. Problem</h2>
+<p>Customer feedback for a consumer app like Zomato arrives from many places at once: Play Store and App Store reviews, X (Twitter), Reddit, YouTube comments, Quora, complaint forums and news comment sections. It comes in many languages and in many messy formats.</p>
+<p>A product manager today does one of three things:</p>
+<ol>
+<li><strong>Reads a sample.</strong> Fast, but biased toward whatever is loudest this week.</li>
+<li><strong>Asks an analyst for a dashboard.</strong> Takes days, and shows <em>what</em> without <em>why</em> or <em>so what</em>.</li>
+<li><strong>Pastes reviews into a chatbot.</strong> Fast and fluent, but the numbers can't be checked, quotes may be made up, and the themes change every time it runs.</li>
+</ol>
+<p><strong>The real job:</strong> <em>"Tell me which customer problems matter most right now, show me the proof, help me work out why they happen, and tell me if what we shipped helped."</em></p>
+<h2 id="2-users">2. Users</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>User</th>
+<th>Situation</th>
+<th>What they need</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Primary: product manager</strong> (consumer app, 2 to 6 squads' worth of surface)</td>
+<td>Weekly prioritisation, roadmap reviews, incident follow-up</td>
+<td>A ranked list of problems with reasons, real quotes, trends, a way to record decisions</td>
+</tr>
+<tr>
+<td>Secondary: product leader</td>
+<td>Monthly reviews</td>
+<td>Trust in the numbers; what changed since last month</td>
+</tr>
+<tr>
+<td>Secondary: customer support lead</td>
+<td>Support quality</td>
+<td>Which support failures drive negative feedback</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-goals-and-non-goals">3. Goals and non-goals</h2>
+<p><strong>Goals (version 1)</strong>
+- Clean and unify messy multi-platform feedback automatically, removing personal details before any model sees it.
+- Label every review with sentiment, specific issues, severity and churn risk, using a fixed category list.
+- Rank problems with an explanation a product manager can challenge.
+- Attach real, checkable customer quotes to every insight.
+- Detect what is changing: spikes, rising and declining issues, before-and-after a release.
+- Measure the model's reliability openly against an answer key.</p>
+<p><strong>Non-goals (version 1)</strong>
+- Proving root causes. Reviews show symptoms; causes are always labelled as hypotheses.
+- Acting on its own: it creates no tickets and changes no roadmap without a person approving.
+- Live scraping of every platform. Version 1 reads exported files; collectors drop files into an inbox folder. (Since added: a daily live sync for Google Play, the App Store and LinkedIn.)
+- Replacing quantitative product analytics such as funnels and crash logs. It points to which ones to check.</p>
+<h2 id="4-what-good-output-looks-like">4. What good output looks like</h2>
+<p>The rule that separates this from an AI summariser:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Bad output</th>
+<th>Good output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Users are unhappy with Gold."</td>
+<td>"193 of 3,293 negative reviews (5.9%) describe Gold charges. They rose from 1.1% of all feedback (June to August) to 15.4% (September to October). The main patterns are auto-renewal without a reminder and the free-delivery distance cap. Example: <code>R02455</code> 'Zomato Gold renewed automatically, no notification, no easy way to cancel.'"</td>
+</tr>
+<tr>
+<td>"Delivery is a problem."</td>
+<td>Same, plus the patterns inside it (rain delays with a rain fee still charged; sarcastic 'great job, 90 minutes'), hypotheses to test, the data that would confirm each one, and how many reviews <em>praise</em> delivery</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Every insight must answer "based on what?"</strong> It needs a count, a share, a trend, and quotes that a reviewer can open.</p>
+<h2 id="5-workflow-input-processing-output-human-review">5. Workflow (input → processing → output → human review)</h2>
+<pre><code> Exports (CSV, any platform)          ┌─────────────── Code only ───────────────┐
+ ─────────────────────────────▶  1. FEEDBACK HUB
+                                    read · fix encoding · unify platform/brand ·
+                                    parse 12 date formats · parse ratings ·
+                                    remove phone numbers and emails · drop noise ·
+                                    merge duplicates · detect language
+                                                     │
+                                ┌──── Gemini (Flash): labels ONE review at a time ────┐
+                                 2. INTELLIGENCE ENGINE
+                                    sentiment · 1 to 3 issues from a locked list · severity ·
+                                    churn risk · sarcasm · feature request · exact evidence quote
+                                    Guardrails: schema check, quote must exist in review,
+                                    missing records retried, then rules fallback
+                                                     │
+                                ┌─────────────── Code only ───────────────┐
+                                 counts · shares · trends · spikes (significance-tested) ·
+                                 opportunity score with reasons · release before/after
+                                                     │
+                                ┌──── Gemini (Pro): writes, never counts ────┐
+                                 3. INVESTIGATION
+                                    names patterns · hypotheses with 2+ citations ·
+                                    data to check · interview questions · opportunity
+                                    Guardrails: numbers checked against evidence, citations checked
+                                                     │
+                                 4. TRENDS &amp; RELEASES   5. DECISION ENGINE   6. EVALUATION CENTRE
+                                                     │
+                                 HUMAN REVIEW: product manager approves, modifies or rejects;
+                                 adds impact, confidence, effort; records shipped date
+                                                     │
+                                 Closed loop: did the problem's share of feedback fall after shipping?
+</code></pre>
+<h2 id="6-requirements-and-priority">6. Requirements and priority</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Priority</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Feedback ingestion and cleaning</td>
+<td><span class="pri must">Must have</span></td>
+<td>Built</td>
+</tr>
+<tr>
+<td>Categorisation, sentiment, clustering</td>
+<td><span class="pri must">Must have</span></td>
+<td>Built (Gemini plus rules fallback)</td>
+</tr>
+<tr>
+<td>Evidence-backed insights (quotes, record IDs)</td>
+<td><span class="pri must">Must have</span></td>
+<td>Built</td>
+</tr>
+<tr>
+<td>Evaluation framework</td>
+<td><span class="pri must">Must have</span></td>
+<td>Built</td>
+</tr>
+<tr>
+<td>Pain point dashboard</td>
+<td><span class="pri must">Must have</span></td>
+<td>Built</td>
+</tr>
+<tr>
+<td>Trend intelligence (rate-based, spikes, rising and declining)</td>
+<td><span class="pri should">Should have</span></td>
+<td>Built</td>
+</tr>
+<tr>
+<td>Root-cause investigation (hypotheses, data to check, interview questions)</td>
+<td><span class="pri should">Should have</span></td>
+<td>Built</td>
+</tr>
+<tr>
+<td>Prioritisation engine (weighted score plus reach, impact, confidence and effort)</td>
+<td><span class="pri should">Should have</span></td>
+<td>Built</td>
+</tr>
+<tr>
+<td>Support inbox and ticket tracker with escalation matrix</td>
+<td><span class="pri should">Should have</span></td>
+<td>Built, added after a product lead's feedback</td>
+</tr>
+<tr>
+<td>Equal source weights by default (configurable)</td>
+<td><span class="pri should">Should have</span></td>
+<td>Planned for the next release; the current code weights sources unequally</td>
+</tr>
+<tr>
+<td>Release intelligence (before and after)</td>
+<td><span class="pri could">Could have</span></td>
+<td>Built, with invented release dates</td>
+</tr>
+<tr>
+<td>Export to Jira or Notion</td>
+<td><span class="pri could">Could have</span></td>
+<td>CSV export built; direct connection later</td>
+</tr>
+<tr>
+<td>Daily scheduled refresh</td>
+<td><span class="pri could">Could have</span></td>
+<td>Script plus scheduler setup built</td>
+</tr>
+<tr>
+<td>Daily live sync (Google Play, App Store, LinkedIn)</td>
+<td><span class="pri could">Could have</span></td>
+<td>Built; 3,500+ real items collected by mid-December 2026</td>
+</tr>
+<tr>
+<td>Closed-loop outcome tracking</td>
+<td><span class="pri later">Long-term vision</span></td>
+<td>First version built</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="7-how-the-language-model-is-used-and-why-that-way">7. How the language model is used, and why that way</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>The model labels; code counts.</strong></td>
+<td>Models are unreliable at counting thousands of items and cannot show their working. Labels can be checked one by one; totals then follow exactly.</td>
+</tr>
+<tr>
+<td><strong>Locked category list</strong> (adapted from the reference project Pp2k05/ZOMATO-ECOSYSTEM-ANALYSIS)</td>
+<td>Free-form themes drift between runs, which makes month-on-month trends meaningless.</td>
+</tr>
+<tr>
+<td><strong>Small, fast model for labelling; stronger model only for writing insights</strong></td>
+<td>Labelling 5,000 reviews is high-volume and simple; insight writing is low-volume and needs reasoning.</td>
+</tr>
+<tr>
+<td><strong>Batches of 25, cached by review text</strong></td>
+<td>Cuts cost; identical texts are labelled once; a daily refresh only pays for new reviews.</td>
+</tr>
+<tr>
+<td><strong>Text beats star rating</strong></td>
+<td>About 1 in 70 reviews have a rating that contradicts the text; these are flagged.</td>
+</tr>
+<tr>
+<td><strong>Personal details removed before labelling</strong></td>
+<td>Phone numbers and emails never leave the machine.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="8-evaluation-how-we-know-it-works">8. Evaluation (how we know it works)</h2>
+<p>The answer key is read only by <code>src/evaluate.py</code>. The labeller never sees it.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>What we measure</th>
+<th>How</th>
+<th>Target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Noise removal</td>
+<td>Precision, recall, F1 against answer key</td>
+<td>F1 ≥ 0.90</td>
+</tr>
+<tr>
+<td>Duplicate merging</td>
+<td>Is each true duplicate grouped with its original?</td>
+<td>Recall ≥ 0.85, precision ≥ 0.80</td>
+</tr>
+<tr>
+<td>Personal details removed</td>
+<td>Recall</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>Sentiment</td>
+<td>Accuracy and macro F1 on a 70% <strong>holdout</strong> split</td>
+<td>≥ 85% / ≥ 0.80</td>
+</tr>
+<tr>
+<td>Issue labels</td>
+<td>Primary issue correct; multi-label micro F1</td>
+<td>≥ 80% / ≥ 0.75</td>
+</tr>
+<tr>
+<td>Robustness</td>
+<td>Sentiment accuracy on sarcastic reviews, rating-text conflicts, each language</td>
+<td>≥ 75%</td>
+</tr>
+<tr>
+<td><strong>Dashboard numbers</strong></td>
+<td>Copilot's monthly negative share and issue shares compared with the same numbers computed from the answer key</td>
+<td>Within 2 points</td>
+</tr>
+<tr>
+<td><strong>Incident detection</strong></td>
+<td>Does the trend engine flag the 4 planted incidents in the right month?</td>
+<td>4 of 4</td>
+</tr>
+<tr>
+<td><strong>False alarms</strong></td>
+<td>A control release with no planted change must show no clear change</td>
+<td>No signal</td>
+</tr>
+<tr>
+<td>Citation accuracy</td>
+<td>Do cited reviews exist and really support the claim?</td>
+<td>100% exist; ≥ 90% support (human-rated)</td>
+</tr>
+<tr>
+<td>Insight usefulness</td>
+<td>5-point rubric: accuracy, evidence, specificity, actionability, honesty</td>
+<td>Average ≥ 4</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Answer key audit.</strong> Repeated copies of the same sentence should carry the same label. The audit found <strong>147 rows across 10 Hinglish sentences</strong> where the answer key gives contradictory sentiment. One example: "Khana basi tha, pet kharab ho gaya" ("the food was stale and gave me an upset stomach") is labelled Positive 22 times and Negative 15 times. Scores are reported with and without these rows. Before any final claims, the dataset generator should be fixed.</p>
+<p><strong>Known limit: the test is partly circular.</strong> The holdout is 3,542 of the 5,237 synthetic records, and its labels are the synthetic answer key, created together with the data. No person hand-labelled them. The scores show how well the model recovers what the generator intended, not how it does on real posts. A hand-labelled set of real posts is the next step.</p>
+<h3>Results so far (Gemini, with the rule baseline for comparison)</h3>
+<p>Source: <code>reports/evaluation_results.json</code>. Synthetic data, not real Zomato traffic.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Noise removal F1</td>
+<td>0.95 Gemini; rule baseline 0.99</td>
+</tr>
+<tr>
+<td>Duplicate recall / precision</td>
+<td>0.89 / 0.91</td>
+</tr>
+<tr>
+<td>Personal details removed</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>Platform / date month correct</td>
+<td>100% / 96%</td>
+</tr>
+<tr>
+<td>Sentiment accuracy (holdout)</td>
+<td>96.7% Gemini (98.5% excluding contradictory answer-key rows); rule baseline 87.2%</td>
+</tr>
+<tr>
+<td>Primary issue correct (holdout)</td>
+<td>88.5% Gemini; rule baseline 75.1%</td>
+</tr>
+<tr>
+<td>Planted incidents detected</td>
+<td>4 of 4</td>
+</tr>
+<tr>
+<td>Control release false alarm</td>
+<td>Not yet measured (an earlier "none" is not in the current results, so it was withdrawn until re-verified)</td>
+</tr>
+<tr>
+<td>Monthly negative share error</td>
+<td>2.1 points (Gemini)</td>
+</tr>
+<tr>
+<td>Top-5 problems matching the truth</td>
+<td>3 of 5 with Gemini (2 of 5 with the rule baseline)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-failure-modes-and-guardrails">9. Failure modes and guardrails</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Failure mode</th>
+<th>Guardrail</th>
+<th>Fallback</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Model invents numbers</td>
+<td>Model never counts; headline numbers checked against the evidence pack</td>
+<td>Code-written headline shown; flag on screen</td>
+</tr>
+<tr>
+<td>Model invents a quote</td>
+<td>Quote must appear word for word in the review</td>
+<td>Quote dropped, row marked unverified</td>
+</tr>
+<tr>
+<td>Model cites a review that does not exist</td>
+<td>Every record ID checked</td>
+<td>Citation removed; hypothesis flagged if fewer than 2 remain</td>
+</tr>
+<tr>
+<td>Model skips records in a batch</td>
+<td>Missing IDs re-asked in a smaller batch</td>
+<td>Rules classifier, marked <code>rules_fallback</code></td>
+</tr>
+<tr>
+<td>Gemini outage or quota limit</td>
+<td>Retries with backoff, request pacing</td>
+<td>Whole run continues on rules; the dashboard says so</td>
+</tr>
+<tr>
+<td>Sarcasm misread</td>
+<td>Explicit prompt rule</td>
+<td>Measured separately in the Evaluation Centre</td>
+</tr>
+<tr>
+<td>Volume growth looks like a worse product</td>
+<td>All trends are shares of feedback</td>
+<td>Spikes need lift ≥ 1.6×, at least 12 complaints, p ≤ 0.01</td>
+</tr>
+<tr>
+<td>Mix effects: one surge makes other issues' shares fall</td>
+<td>Called out in release analysis</td>
+<td>Read alongside raw counts</td>
+</tr>
+<tr>
+<td>Correlation read as causation</td>
+<td>Release analysis labelled "association", with written caveat</td>
+<td>Product manager judgement</td>
+</tr>
+<tr>
+<td>Over-trusting low-evidence issues</td>
+<td>Evidence level shown on every problem (Low under 20 reviews)</td>
+<td>Low-evidence items marked "signal, not conclusion"</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-success-metrics">10. Success metrics</h2>
+<p><strong>User value:</strong> time from export to a prioritised problem list (target: under 15 minutes, compared with days); share of weekly product decisions that cite the tool; product managers' rating of "I trust these numbers" (target ≥ 4 of 5).</p>
+<p><strong>Business value (in a real deployment):</strong> time to detect a release-related problem (target: within 1 week of release); decline in the share of feedback about an issue after a shipped fix.</p>
+<p><strong>AI quality:</strong> the evaluation targets in section 8, tracked on every prompt change (the prompt version is stored with each cached label).</p>
+<h2 id="11-real-user-validation-plan">11. Real-user validation plan</h2>
+<p>Put the working demo in front of <strong>two founders or product managers</strong>. The script is in <code>docs/user_validation_kit.md</code>. We ask:</p>
+<ul>
+<li>Does it help you prioritise better?</li>
+<li>Are the insights useful?</li>
+<li>Which outputs do you not trust?</li>
+<li>What confused you?</li>
+<li>What would you improve?</li>
+</ul>
+<p>Findings go into a change log in that document.</p>
+<p><strong>So far:</strong> one product lead's feedback (most feedback comes from support tickets and internal teams, not public reviews) led to the support inbox and ticket tracker. The two-session plan above is not yet complete.</p>
+<h2 id="12-decision-log">12. Decision log</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Decision</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12 Nov 2026</td>
+<td>Model labels, code counts</td>
+<td>Checkable numbers; the central reliability choice</td>
+</tr>
+<tr>
+<td>12 Nov 2026</td>
+<td>Kept the reference project's two-level categories, adding Gold and feature request issues</td>
+<td>Comparable with prior work; Gold is a known pain point</td>
+</tr>
+<tr>
+<td>12 Nov 2026</td>
+<td>"Switching to Swiggy" is a competitor comparison, not noise</td>
+<td>It is churn signal about Zomato</td>
+</tr>
+<tr>
+<td>12 Nov 2026</td>
+<td>Same text from different users is not a duplicate; placeholder names like "A Google user" never link reviews</td>
+<td>Otherwise real volume is undercounted</td>
+</tr>
+<tr>
+<td>12 Nov 2026</td>
+<td>Relative dates ("3 weeks ago") estimated from the export date and labelled as estimates</td>
+<td>Keeps them in trends without pretending they are exact</td>
+</tr>
+<tr>
+<td>12 Nov 2026</td>
+<td>Report holdout scores; audit the answer key</td>
+<td>Avoids grading our own homework</td>
+</tr>
+<tr>
+<td>16 Dec 2026</td>
+<td>Stop weighting leadership-facing feedback highest; all sources count equally by default (code change in the next release)</td>
+<td>The weighting biased the ranking toward internal opinion</td>
+</tr>
+</tbody>
+</table></div>
+</main>
+</body>
+</html>

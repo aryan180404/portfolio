@@ -99,6 +99,7 @@ export const projects = [
     links: [
       { label: 'Live app', href: 'https://aryansvoc.streamlit.app' },
       { label: 'Deck', href: './decks/voc-copilot-deck.html' },
+      { label: 'PRD (MoSCoW)', href: './docs/voc-prd.html' },
       { label: 'Code map', href: './maps/voc-copilot.html' },
     ],
   },
