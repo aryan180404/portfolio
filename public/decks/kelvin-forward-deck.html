@@ -113,7 +113,7 @@ p, li, dd { font-size: 30px; line-height: 1.45; color: var(--ink-2); text-wrap: 
   <p class="lede" style="margin-top:36px;max-width:26ch;font-size:32px" data-in>Early forecasts of boiler steam temperature for mid-sized plants, from the data they already record. Software only.</p>
   <div class="chart" id="hero-chart" style="position:absolute;left:1000px;right:128px;top:380px;height:380px"></div>
   <p class="small" style="position:absolute;left:1000px;top:830px;max-width:760px" data-in>Red pen: measured. Blue pen: the forecast, written before the temperature got there. Real readings, held-out test day.</p>
-  <p class="label muted" style="position:absolute;left:1000px;top:120px;text-align:right;right:128px" data-in>Aryan Agarwal, Founder<br>Pune and Mumbai, India</p>
+  <p class="label muted" style="position:absolute;left:1000px;top:120px;text-align:right;right:128px" data-in>Aryan Agarwal, Founder<br>Pune and Mumbai, India<br>Prototype / MVP, not a production system</p>
 </section>
 
 <!-- 2 · Problem -->
@@ -229,7 +229,8 @@ p, li, dd { font-size: 30px; line-height: 1.45; color: var(--ink-2); text-wrap: 
     <div style="grid-template-columns:420px 1fr"><dt>Working product</dt><dd>Forecasts at 1, 5 and 10 minutes, tested on a published coal-fired boiler dataset.</dd></div>
     <div style="grid-template-columns:420px 1fr"><dt>Live demo and website</dt><dd>boiler-ese.webflow.io &nbsp;and&nbsp; kelvin-forward.vercel.app</dd></div>
     <div style="grid-template-columns:420px 1fr"><dt>Industry conversations</dt><dd><span class="ph">[X]</span> boiler manufacturers and <span class="ph">[Y]</span> plant engineers; their questions on PID control and alarms shaped the positioning.</dd></div>
-    <div style="grid-template-columns:420px 1fr"><dt>Next</dt><dd>First pilot on a plant’s own historian data.</dd></div>
+    <div style="grid-template-columns:420px 1fr"><dt>Status</dt><dd>MVP ready. Working with professors and the COEP E-Cell to connect with industry partners. No customers or pilots yet.</dd></div>
+    <div style="grid-template-columns:420px 1fr"><dt>Next</dt><dd>First test on a plant’s own historian data.</dd></div>
   </div>
 </section>
 
@@ -268,7 +269,7 @@ p, li, dd { font-size: 30px; line-height: 1.45; color: var(--ink-2); text-wrap: 
   <div class="split">
     <div class="stack">
       <h2 data-in>Try it on your own data.</h2>
-      <p class="lede" data-in>For boiler makers and plants: a pilot on historical data, free or low cost. You see the forecast error before anything goes live.</p>
+      <p class="lede" data-in>MVP ready. We are working with professors and the COEP E-Cell to connect with industry partners. For boiler makers and plants, a first test runs on historical data, so you see the forecast error before anything goes live.</p>
     </div>
     <dl class="ledger" style="margin-top:12px" data-in>
       <div><dt>We need</dt><dd>A few weeks of historian data and a few hours of a process engineer’s time.</dd></div>
@@ -319,7 +320,7 @@ p, li, dd { font-size: 30px; line-height: 1.45; color: var(--ink-2); text-wrap: 
 
 </script>
 <script>
-const HERO = {"history":[542.4,542.69,542.94,543.19,543.29,543.44,543.7,543.92,544.02,544.15,544.25,544.31,544.44,544.54,544.67,544.83,544.96,544.96,544.96,544.84,544.74],"future":[544.74,544.62,544.26,543.88,543.47,543.02,542.63,542.22,541.77,541.39,540.97,540.69,540.52,540.36,540.17,540.13,540.13,540.13,540.06,540.11,540.15],"forecasts":[{"minutes":1,"predicted":544.27,"actual":544.26,"meanAbsoluteError":0.1337},{"minutes":5,"predicted":541.029,"actual":540.97,"meanAbsoluteError":0.9569},{"minutes":10,"predicted":539.969,"actual":540.15,"meanAbsoluteError":2.1818}]};
+const HERO = {"history":[539.4,539.33,539.32,539.46,539.62,539.91,540.2,540.42,540.65,541,541.31,541.72,542.1,542.6,543.04,543.46,543.59,543.66,543.58,543.35,542.89],"future":[542.89,542.3,541.62,540.75,539.72,538.59,537.13,535.81,534.62,533.43,532.56,531.76,531.18,530.73,530.44,530.27,530.14,530.13,530.26,530.42,530.63],"forecasts":[{"minutes":1,"predicted":541.602,"actual":541.62,"meanAbsoluteError":0.0847},{"minutes":5,"predicted":532.821,"actual":532.56,"meanAbsoluteError":0.7805},{"minutes":10,"predicted":530.938,"actual":530.63,"meanAbsoluteError":2.1707}]};
 const PROOF = [
   { h: 1, ours: 0.1337, base: 0.5341 },
   { h: 5, ours: 0.9569, base: 2.3342 },
