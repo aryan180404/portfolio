@@ -304,6 +304,7 @@ function Work() {
         <h2 className="display-md">Selected work <sup>({String(projects.length).padStart(2, '0')})</sup></h2>
         <p className="side-note">Different problems. Same habit: measure first, then argue.</p>
       </div>
+      <p className="proto-note">Every project here is a prototype / MVP built to demonstrate capability. Not a production system.</p>
       <div className="chips" role="group" aria-label="Filter projects">
         {FILTERS.map((f) => {
           const n = f === 'All work' ? projects.length : projects.filter((p) => p.kind === f).length
@@ -330,6 +331,7 @@ function Work() {
               </div>
               <p className="one-liner">{p.oneLiner}</p>
               <p className="detail">{p.detail}</p>
+              {p.data && <p className="data-src"><strong>Data:</strong> {p.data}</p>}
               <ul className="tags">{p.tags.map((t) => <li key={t}>{t}</li>)}</ul>
               <div className="work-links">
                 {p.links.map((l) => <L key={l.label} href={l.href} className="link-under small">{l.label} <Arrow size={15} /></L>)}
@@ -376,8 +378,13 @@ function About() {
           <li>Consulting</li>
           <li>Public speaking</li>
         </ul>
-        <div className="skills" aria-label="Skills">
-          {skills.map((s) => <span key={s}>{s}</span>)}
+        <div className="skills-wrap">
+          {skills.map((g) => (
+            <div key={g.group} className="skills" aria-label={`${g.group} skills`}>
+              <strong className="skills-group">{g.group}</strong>
+              {g.items.map((s) => <span key={s}>{s}</span>)}
+            </div>
+          ))}
         </div>
       </div>
     </section>
@@ -395,7 +402,7 @@ function Experience() {
         <li className="xp-row founder">
           <div className="xp-logo"><img src="./logos/kelvin-forward-mark.svg" alt="Kelvin Forward logo" /></div>
           <div className="xp-main"><h3>Kelvin Forward</h3><p className="xp-role">Founder</p></div>
-          <p className="xp-what">Industrial ML for MSMEs: a 1&ndash;10 minute head start on boiler steam temperature, built on the plant&rsquo;s existing sensors. In customer validation with two prospective clients.</p>
+          <p className="xp-what">Industrial ML for MSMEs: a 1&ndash;10 minute head start on boiler steam temperature, built on the plant&rsquo;s existing sensors. MVP ready; working with professors and the COEP E-Cell to connect with industry partners.</p>
           <p className="xp-when">Jul 2026 &mdash; now</p>
         </li>
         {experience.map((x) => (

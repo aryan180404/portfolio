@@ -223,6 +223,8 @@ html { scrollbar-color: var(--ink) var(--paper-2); }
 .year { font-size: 14px; color: var(--ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .one-liner { font-size: 20px; line-height: 1.45; margin-top: 10px; color: var(--blue); font-weight: 500; max-width: 40ch; }
 .detail { margin-top: 14px; color: var(--ink-2); max-width: 62ch; font-size: 16px; }
+.data-src { margin-top: 10px; color: var(--ink-2); max-width: 62ch; font-size: 14px; }
+.proto-note { margin-top: 18px; font-size: 14px; color: var(--ink-2); }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
 .tags li { font-size: 13px; border: 1px solid var(--line-soft); padding: 4px 10px; }
 .work-links { display: flex; flex-wrap: wrap; gap: 14px 28px; margin-top: 22px; }
@@ -248,9 +250,11 @@ html { scrollbar-color: var(--ink) var(--paper-2); }
 .about-copy p + p { margin-top: 22px; }
 .about-copy .link-under { margin-top: 40px; }
 .about-row { grid-column: 1 / -1; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px 40px; border-top: 1px solid rgba(247, 244, 238, 0.4); padding-top: 34px; margin-top: clamp(30px, 6vw, 80px); font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 500; }
-.skills { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; }
+.skills-wrap { grid-column: 1 / -1; display: grid; gap: 22px; }
+.skills { display: flex; flex-wrap: wrap; gap: 10px; }
 .skills span { border: 1px solid rgba(247, 244, 238, 0.45); padding: 7px 14px; font-size: 14px; transition: background 0.3s, color 0.3s; }
 .skills span:hover { background: var(--paper); color: var(--blue); }
+.skills-group { flex-basis: 100%; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
 
 /* ---------- Experience ---------- */
 .experience { padding-top: clamp(100px, 13vw, 180px); }

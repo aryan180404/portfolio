@@ -19,7 +19,7 @@ Personal portfolio for Aryan Nilesh Agarwal: introduce him, show the projects wi
 An instrumentation & control engineer who founded an industrial-ML startup, builds PM tools, and convenes the college debate society: the engineer who can also argue the business case.
 
 ## Capabilities and Constraints
-- Education shown as college + year only (confirmed): CoEP Technological University, B.Tech Instrumentation & Control, 2027. No CGPA or board percentages.
+- Education shown as college + year only (confirmed): College of Engineering Pune (COEP), B.Tech Instrumentation & Control, 2027. No CGPA or board percentages.
 - Contact: both aryan180404@gmail.com (primary) and agarwalan23.instru@coeptech.ac.in; +91 99670 70224; linkedin.com/in/aryan180404; github.com/aryan180404.
 - Personal address, family details and DOB from the HUL form are private and never published.
 - Kelvin Forward and VoC repos are private: link live sites/decks, not source.
