@@ -63,7 +63,7 @@ export const projects = [
     oneLiner: 'AI support chat for a shipping marketplace that only calls a big model when it has to.',
     detail:
       'A policy-grounded shipping support agent designed from 85,907 support tickets. Order actions run in code at 0 tokens. Routine questions go to a fast LLM; angry, multi-issue or high-value cases go to a frontier LLM, behind a 0.8 confidence gate; money and fraud go to a person. RAG sends about 7 of 78 policy clauses, cutting estimated tokens 88% a message (1.8k vs. 15.6k).',
-    data: '85,907 customer support tickets from Kaggle ([dataset title]). Demo orders are made up.',
+    data: '85,907 customer support tickets from the Kaggle dataset eCommerce Customer Service Satisfaction. Demo orders are made up.',
     tags: ['LLMs', 'RAG', 'Product', 'Web'],
     links: [{ label: 'Live app', href: 'https://shipassist-omega.vercel.app' }],
   },
