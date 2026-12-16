@@ -44,7 +44,7 @@ export const projects = [
     shot: './shots/janseva.jpg',
     oneLiner: 'Fills in a government form while you talk, in English, Hindi or Marathi.',
     detail:
-      'An AI-powered voice calling agent that guides people through filling in government forms. It collects and stores their details in Supabase, reads uploaded PDFs with OCR, handles corrections, and confirms by text, to cut down on agents and repeat visits to government offices.',
+      'A voice agent that fills in a government form while you talk, built on speech-to-text, LLM and text-to-speech APIs. Scoped to 3 certificate services. A vision model checks the uploaded proof of residence against what the caller said and flags every mismatch. Each application is stored in Supabase Postgres with Row Level Security. The website acts out the phone call on screen.',
     data: 'Made-up demo data. Submissions are simulated.',
     tags: ['Voice AI', 'LLMs', 'Product', 'Web'],
     links: [
@@ -76,7 +76,7 @@ export const projects = [
     shot: './shots/kelvin.jpg',
     oneLiner: 'Tells a boiler operator the steam temperature one to ten minutes before it moves.',
     detail:
-      'My startup, grown out of my B.Tech project. Machine learning on the sensors a plant already has, built for the small and mid-sized manufacturers who can’t afford big process-control suites. 14 models benchmarked on 17,000+ unseen readings, cutting 1, 5 and 10-minute error by 84%, 66% and 37% against no-change. Presented to a panel of six professors. MVP ready; working with professors and the COEP E-Cell to connect with industry partners.',
+      'My startup, grown out of my B.Tech project. Machine learning on the sensors a plant already has, built for the small and mid-sized manufacturers who can’t afford big process-control suites. 13 scikit-learn, XGBoost and LightGBM models benchmarked against a no-change baseline on 17,000+ unseen readings, cutting 1, 5 and 10-minute error by 84%, 66% and 37% against no-change. Presented to a panel of six professors. MVP ready; working with professors and the COEP E-Cell to connect with industry partners.',
     data: 'Hu et al., Scientific Data 12, 742 (2025), a public boiler sensor dataset.',
     tags: ['Machine learning', 'Data science', 'Forecasting', 'Web'],
     links: [
@@ -93,7 +93,7 @@ export const projects = [
     shot: './shots/voc.jpg',
     oneLiner: 'Turns thousands of messy reviews, tickets and posts into the five problems a product manager should fix first.',
     detail:
-      'An LLM copilot that cleans and unifies app reviews, support tickets and surveys, then clusters and sentiment-scores 6,380 self-generated synthetic records and 3,500+ real LinkedIn and app store posts to rank pain points and the top five churn drivers. The model labels; code counts; every insight links back to its source post. Cut analysis to about 10 minutes on free-tier Gemini.',
+      'An LLM copilot, scoped with a MoSCoW PRD, that cleans and unifies app reviews, support emails and tickets, then clusters and sentiment-scores 6,380 self-generated synthetic records and 3,500+ real LinkedIn and app store posts to rank pain points and the top five churn drivers. Gemini labels issues with 88.5% accuracy against a 75.1% rules baseline; code counts; every insight links back to its source post.',
     data: 'Self-generated synthetic reviews, emails and tickets, plus public LinkedIn and app store posts.',
     tags: ['Machine learning', 'Data cleaning', 'LLMs', 'Product'],
     links: [
@@ -166,7 +166,7 @@ export const experience = [
     logo: './logos/ey.svg',
     role: 'Technical Consultant',
     when: 'May — Jul 2026',
-    what: 'Gathered requirements from finance teams across five business units of Tata Capital, wrote business requirement documents and tested the Tagetik planning platform. The gaps I found saved 30+ hours a week.',
+    what: 'Ran requirements discovery and stakeholder interviews with Tata Capital’s finance teams across five business units and wrote BRDs. Owned automation scope on Tagetik EPM, moving Excel finance workflows into a database, and drove go-live through UAT and data migration, saving an estimated 30+ hours a week.',
   },
   {
     org: 'Tech Mahindra',
@@ -178,9 +178,9 @@ export const experience = [
   {
     org: 'ISRO',
     logo: './logos/isro.svg',
-    role: 'Research Intern',
+    role: 'Learning internship',
     when: 'Jun — Aug 2025',
-    what: 'Indian Space Lab programme taught by ISRO, DRDO and NASA faculty. Supported a disaster-response drone project with CAD modelling, weight distribution and structural feasibility planning.',
+    what: 'Indian Space Lab learning programme taught by ISRO and DRDO professors.',
   },
   {
     org: 'Tech Mahindra Foundation',
@@ -195,7 +195,7 @@ export const leadership = [
   {
     title: 'Convenor, COEP English Debate Society',
     when: 'Apr 2025 — Apr 2026',
-    what: 'Ran the flagship debate competition with a 30+ person team and trained students in public speaking and argument. Raised ₹2 lakh: revenue up 100%, profit up 200%, outside participation up 200%.',
+    what: 'Doubled revenue to ₹2 lakh and tripled outside participation by running COEP’s flagship debate competition like a P&L. Led a 30+ member team across training, compliance and budgeting.',
   },
   { title: 'Member, COEP Octane Racing', when: 'Formula Student', what: 'Electrical systems of the race car, mainly the Battery Management System.' },
   { title: 'Media Head, COEP ICESA', when: 'Instrumentation society', what: 'Headed publication and documentation of the society’s events.' },
@@ -203,9 +203,9 @@ export const leadership = [
 
 export const awards = [
   { what: 'Symbiosis MUN ’26, Rank 3', where: 'Symbiosis School of Economics, Pune', when: 'Jan 2026' },
-  { what: 'CEO Challenge, Runner-up', where: 'PSF, COEP', when: 'Jan 2026' },
-  { what: 'Court Clashers, Finalist', where: 'PSF, COEP', when: 'Jan 2026' },
-  { what: 'Novice Runner-up', where: 'GLC National Debate Championship, Mumbai', when: 'Mar 2025' },
+  { what: 'COEP CEO Challenge, Rank 2', where: 'PSF, COEP', when: 'Jan 2026' },
+  { what: 'Court Clashers, Rank 3', where: 'PSF, COEP', when: 'Jan 2026' },
+  { what: 'GLC Debate 2025, Rank 2', where: 'GLC National Debate Championship, Mumbai', when: 'Mar 2025' },
 ]
 
 // Add a verifyUrl to make a certificate clickable.
