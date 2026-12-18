@@ -111,11 +111,25 @@ html { scrollbar-color: var(--ink) var(--paper-2); }
 /* ---------- Reading progress ---------- */
 .read-progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--blue); transform: scaleX(0); transform-origin: left; pointer-events: none; z-index: 1; }
 
+/* ---------- GitHub button (logo only) ---------- */
+.gh-btn {
+  display: inline-grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 50%;
+  border: 1.5px solid var(--ink); color: var(--ink); background: transparent;
+  transition: background-color 0.35s var(--ease), color 0.35s var(--ease), transform 0.6s var(--ease);
+}
+.gh-btn .gh-mark { width: 22px; height: 22px; transition: transform 0.6s var(--ease); }
+.gh-btn:hover, .gh-btn:focus-visible { background: var(--ink); color: var(--paper); }
+.gh-btn:hover .gh-mark { transform: rotate(-10deg) scale(1.06); }
+.gh-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.smaller-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.smaller-head .gh-btn { width: 42px; height: 42px; }
+.smaller-head .gh-btn .gh-mark { width: 20px; height: 20px; }
+
 /* ---------- Resume nav item ---------- */
 .resume-pill {
   --lime: #c8f031; position: relative; display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 8px 18px 8px 12px;
   border: 1.5px solid var(--ink); border-radius: 999px; background: var(--lime); color: var(--ink); font-weight: 600; font-size: 17px;
-  transform: rotate(-3deg); transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s, background-color 0.25s; white-space: nowrap;
+  transform: rotate(-3deg); transition: transform 0.6s var(--ease), box-shadow 0.3s, background-color 0.25s; white-space: nowrap;
 }
 .resume-pill:hover, .resume-pill:focus-visible { transform: rotate(2deg) scale(1.06); background: #d6ff47; box-shadow: 0 12px 24px -14px rgba(21, 21, 21, 0.6); }
 .rp-icon { width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: var(--lime); display: grid; place-items: center; flex: none; overflow: hidden; }
@@ -124,7 +138,7 @@ html { scrollbar-color: var(--ink) var(--paper-2); }
 .resume-pill:hover .rp-arrow { animation: rp-nudge 0.9s var(--ease) infinite; }
 .rp-check { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
 .rp-label { display: block; height: 1.25em; line-height: 1.25em; overflow: hidden; }
-.rp-roll { display: flex; flex-direction: column; transition: transform 0.5s cubic-bezier(0.34, 1.4, 0.64, 1); }
+.rp-roll { display: flex; flex-direction: column; transition: transform 0.6s var(--ease); }
 .rp-roll > span { display: block; height: 1.25em; }
 .is-going .rp-roll { transform: translateY(-1.25em); }
 .is-done .rp-roll { transform: translateY(-2.5em); }
@@ -341,6 +355,10 @@ html { scrollbar-color: var(--ink) var(--paper-2); }
 .form-status a { text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- Responsive ---------- */
+@media (max-width: 1200px) {
+  .nav-link { padding-inline: 10px; }
+  .site-header .btn-outline { padding-inline: 18px; gap: 14px; }
+}
 @media (max-width: 1080px) {
   .xp-row { grid-template-columns: 104px minmax(0, 1fr) auto; }
   .xp-what { grid-column: 2 / -1; }
@@ -365,7 +383,16 @@ html { scrollbar-color: var(--ink) var(--paper-2); }
   .site-header .btn-outline { padding: 10px 12px; gap: 8px; }
   .resume-pill { padding: 7px 12px 7px 8px; gap: 8px; }
   .btn-outline { padding: 11px 16px; gap: 12px; font-size: 15px; }
-  .hero { min-height: auto; padding-top: 110px; }
+  .site-header .bar { gap: 10px; }
+  .site-header nav { gap: 6px; }
+  .site-header .btn-outline { margin-left: 2px; }
+  .site-header .btn-outline .ico { display: none; }
+  .gh-btn { width: 40px; height: 40px; }
+  .gh-btn .gh-mark { width: 20px; height: 20px; }
+}
+/* Single-column layout for phones and tablets in portrait. */
+@media (max-width: 860px) {
+  .hero { min-height: auto; padding-top: clamp(110px, 18vw, 150px); }
   .sticker-drift { position: relative; right: auto; top: auto; width: 62%; max-width: 280px; margin: 44px 0 0 auto; }
   .sticker { transform: rotate(-6deg); }
   .hero-foot { grid-template-columns: 1fr; gap: 28px; padding-top: 48px; }
@@ -377,12 +404,14 @@ html { scrollbar-color: var(--ink) var(--paper-2); }
   .smaller li a .ico { grid-row: 1 / span 2; grid-column: 2; }
   .about-inner, .extras, .honours, .contact-grid { grid-template-columns: 1fr; }
   .about-row { flex-direction: column; }
-  .xp-row { grid-template-columns: 1fr; gap: 12px; }
-  .xp-what, .xp-when { grid-column: auto; grid-row: auto; text-align: left; }
-  .certs { grid-template-columns: 1fr; }
   .contact-list li { grid-template-columns: 1fr auto; gap: 2px 12px; }
   .contact-list li .muted { grid-column: 1 / -1; }
   .media-arrow { opacity: 1; transform: scale(0.85); }
+}
+@media (max-width: 600px) {
+  .xp-row { grid-template-columns: 1fr; gap: 12px; }
+  .xp-what, .xp-when { grid-column: auto; grid-row: auto; text-align: left; }
+  .certs { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
